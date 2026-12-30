@@ -35,14 +35,11 @@ export function InventorySection({
           return (
             <div className="inventory-group" key={category || "uncategorised"}>
               {showHeading && <h3>{category}</h3>}
-              <div className="inventory-grid">
+              <ul className="inventory-list">
                 {items
                   .filter((item) => (item.category || "") === category)
                   .map((item) => (
-                    <article
-                      className={`inventory-card ${item.imageUrl ? "" : "no-image"}`}
-                      key={item.id}
-                    >
+                    <li className="inventory-row" key={item.id}>
                       {item.imageUrl && (
                         <ContentImage src={item.imageUrl} alt={item.imageAlt} />
                       )}
@@ -57,20 +54,20 @@ export function InventorySection({
                         {item.description && (
                           <p className="prose">{item.description}</p>
                         )}
-                        <p className="inventory-meta">
-                          <span className="inventory-price">
-                            {displayPrice(item.priceCents)}
-                          </span>
-                          {item.status !== "available" && (
-                            <span className="badge">
-                              {statusLabels[item.status]}
-                            </span>
-                          )}
-                        </p>
                       </div>
-                    </article>
+                      <p className="inventory-meta">
+                        <span className="inventory-price">
+                          {displayPrice(item.priceCents)}
+                        </span>
+                        {item.status !== "available" && (
+                          <span className="badge">
+                            {statusLabels[item.status]}
+                          </span>
+                        )}
+                      </p>
+                    </li>
                   ))}
-              </div>
+              </ul>
             </div>
           );
         })}

@@ -90,7 +90,9 @@ it("shows items with and without a photo, and never offers to sell one", async (
       .map((heading) => heading.textContent),
   ).toEqual(["Model 70", "10/22"]);
   expect(section.querySelectorAll("img")).toHaveLength(1);
-  expect(section.querySelector(".inventory-card.no-image")).not.toBeNull();
+  const rows = within(section as HTMLElement).getAllByRole("listitem");
+  expect(rows).toHaveLength(2);
+  expect(within(rows[1]).queryByRole("img")).toBeNull();
   expect(section.textContent).toContain("$1,299");
   expect(section.textContent).toContain("Call for price");
   expect(

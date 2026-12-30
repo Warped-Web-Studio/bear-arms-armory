@@ -43,14 +43,14 @@ export default async function Home({
   const links = [
     ...(data.weekly ? [{ href: "#weekly", label: "This week" }] : []),
     ...(data.monthly ? [{ href: "#monthly", label: "This month" }] : []),
-    ...(publicInventory.items.length
-      ? [{ href: "#inventory", label: "Inventory" }]
-      : []),
     ...(data.events.length ? [{ href: "#events", label: "Events" }] : []),
     { href: "#about", label: "Our store" },
     { href: "/gallery", label: "Gallery" },
     ...(showAccessories
       ? [{ href: "#knives-lights-optics", label: "Knives & optics" }]
+      : []),
+    ...(publicInventory.items.length
+      ? [{ href: "#inventory", label: "Inventory" }]
       : []),
     { href: "#visit", label: "Location & hours" },
   ];
@@ -152,12 +152,6 @@ export default async function Home({
         )}
         {data.weekly && <Highlight record={data.weekly} />}
         {data.monthly && <Highlight record={data.monthly} />}
-        {publicInventory.items.length > 0 && (
-          <InventorySection
-            items={publicInventory.items}
-            hasMore={publicInventory.hasMore}
-          />
-        )}
         {data.events.length > 0 && (
           <section id="events" className="section events wrap">
             <div className="section-heading">
@@ -327,6 +321,12 @@ export default async function Home({
             </div>
           </div>
         </section>
+        {publicInventory.items.length > 0 && (
+          <InventorySection
+            items={publicInventory.items}
+            hasMore={publicInventory.hasMore}
+          />
+        )}
         <section id="visit" className="visit section">
           <div className="wrap">
             <div className="section-heading">
