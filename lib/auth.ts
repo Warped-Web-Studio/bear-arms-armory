@@ -1,4 +1,9 @@
 import { betterAuth } from "better-auth";
+import {
+  APIError,
+  createAuthMiddleware,
+  getAuthoritativeSessionFromCtx,
+} from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { getDb } from "../db";
 import * as schema from "../db/schema";
@@ -32,9 +37,22 @@ export function createAuth(provisioning = false) {
     }),
     emailAndPassword: {
       enabled: true,
+      autoSignIn: false,
       disableSignUp: !provisioning,
       minPasswordLength: 14,
       maxPasswordLength: 128,
+    },
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== "/change-password") return;
+        const session = await getAuthoritativeSessionFromCtx(ctx);
+        if (!session) throw new APIError("UNAUTHORIZED");
+        const admin = await getDb().query.user.findFirst({
+          where: (users, { eq }) => eq(users.id, session.user.id),
+        });
+        if (!admin || !isAdminEmail(admin.email))
+          throw new APIError("FORBIDDEN");
+      }),
     },
     session: {
       expiresIn: 60 * 60 * 8,
@@ -46,7 +64,10 @@ export function createAuth(provisioning = false) {
       storage: "database",
       window: 60,
       max: 60,
-      customRules: { "/sign-in/email": { window: 60, max: 5 } },
+      customRules: {
+        "/change-password": { window: 60, max: 5 },
+        "/sign-in/email": { window: 60, max: 5 },
+      },
     },
     user: { changeEmail: { enabled: false }, deleteUser: { enabled: false } },
     databaseHooks: {

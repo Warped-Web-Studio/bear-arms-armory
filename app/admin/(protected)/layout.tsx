@@ -32,6 +32,7 @@ export default async function ProtectedLayout({
           <Link href="/admin/content/announcement">Announcements</Link>
           <Link href="/admin/inventory">Inventory</Link>
           <Link href="/admin/business">Business information</Link>
+          <Link href="/admin/account">Account</Link>
           <LogoutButton />
         </nav>
         <main id="admin-main" className="admin-main">

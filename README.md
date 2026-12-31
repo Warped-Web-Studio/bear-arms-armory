@@ -31,4 +31,6 @@ npm run admin:create
 
 `npm run admin:reset-password` provides developer-assisted recovery and revokes existing sessions. Remove temporary bootstrap passwords from the environment after account maintenance. Do not run migrations or account maintenance against production until the human developer has reviewed the target and configuration.
 
+For client handoff, include `sales@beararmsarmorypa.com` in `ADMIN_EMAILS` and use it as `ADMIN_BOOTSTRAP_EMAIL`. Set a unique 14–128 character temporary password in `ADMIN_BOOTSTRAP_PASSWORD` and run `npm run admin:create` once. Share the login privately. The client signs in at `/admin/login`, opens **Account**, and changes their password. This signs out their other sessions. Email delivery is unnecessary.
+
 No public registration, ecommerce, product inventory, or weapon-specific promotional functionality is included.
