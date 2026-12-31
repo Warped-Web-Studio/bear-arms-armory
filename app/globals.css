@@ -226,6 +226,17 @@ address {
   padding: 4.5rem 3rem 0;
   gap: 2rem;
 }
+.hero-facebook {
+  position: absolute;
+  top: 0.25rem;
+  right: clamp(1.5rem, 4vw, 3rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #d6be8e;
+}
 .hero-copy {
   align-self: center;
   padding-bottom: 3rem;
